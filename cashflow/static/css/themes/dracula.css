@@ -1,0 +1,178 @@
+/* Dracula Theme - исправленная */
+html, body {
+    background-color: #282a36 !important;
+    color: #f8f8f2 !important;
+}
+
+body {
+    background-color: #282a36 !important;
+    color: #f8f8f2 !important;
+}
+
+.container, .container-fluid, .container-lg, .container-md, .container-sm, .container-xl {
+    background-color: transparent !important;
+}
+
+.card, .card-body {
+    background-color: #44475a !important;
+    border: none !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3) !important;
+    color: #f8f8f2 !important;
+}
+
+.card-header {
+    background-color: #3d3f4f !important;
+    border-bottom: 1px solid rgba(255,255,255,0.1) !important;
+    color: #f8f8f2 !important;
+}
+
+.navbar, .navbar-dark, .navbar.bg-dark {
+    background-color: #1e1f29 !important;
+    border-bottom: 2px solid #bd93f9 !important;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: #f8f8f2 !important;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+    color: #ff79c6 !important;
+}
+
+.navbar-brand {
+    color: #ff79c6 !important;
+    font-weight: 600 !important;
+}
+
+.btn-primary {
+    background-color: #bd93f9 !important;
+    border: none !important;
+    border-radius: 4px !important;
+    padding: 8px 20px !important;
+    color: #282a36 !important;
+    font-weight: 600 !important;
+}
+
+.btn-primary:hover {
+    background-color: #a07bd4 !important;
+    color: #282a36 !important;
+}
+
+.btn-outline-secondary {
+    color: #bd93f9 !important;
+    border-color: #bd93f9 !important;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #bd93f9 !important;
+    color: #282a36 !important;
+}
+
+.form-control, .form-select {
+    background-color: #44475a !important;
+    border: 1px solid rgba(255,255,255,0.1) !important;
+    color: #f8f8f2 !important;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #44475a !important;
+    color: #f8f8f2 !important;
+    border-color: #bd93f9 !important;
+    box-shadow: 0 0 0 3px rgba(189,147,249,0.2) !important;
+}
+
+.form-control::placeholder {
+    color: #6272a4 !important;
+}
+
+.alert {
+    border: none !important;
+    border-radius: 4px !important;
+}
+
+.alert-info {
+    background-color: #8be9fd !important;
+    color: #282a36 !important;
+}
+
+.alert-success {
+    background-color: #50fa7b !important;
+    color: #282a36 !important;
+}
+
+.alert-danger {
+    background-color: #ff5555 !important;
+    color: #282a36 !important;
+}
+
+.alert-warning {
+    background-color: #f1fa8c !important;
+    color: #282a36 !important;
+}
+
+.table, .table-striped, .table-hover {
+    color: #f8f8f2 !important;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+.table td, .table th {
+    border-color: rgba(255,255,255,0.1) !important;
+}
+
+.table thead th {
+    border-bottom: 2px solid #bd93f9 !important;
+}
+
+.modal-content, .modal-header, .modal-footer {
+    background-color: #44475a !important;
+    border-color: rgba(255,255,255,0.1) !important;
+    color: #f8f8f2 !important;
+}
+
+.list-group-item {
+    background-color: #44475a !important;
+    color: #f8f8f2 !important;
+    border-color: rgba(255,255,255,0.1) !important;
+}
+
+.bg-light {
+    background-color: #44475a !important;
+}
+
+.text-muted {
+    color: #6272a4 !important;
+}
+
+.dropdown-menu {
+    background-color: #44475a !important;
+    border-color: rgba(255,255,255,0.1) !important;
+}
+
+.dropdown-item {
+    color: #f8f8f2 !important;
+}
+
+.dropdown-item:hover {
+    background-color: rgba(255,255,255,0.05) !important;
+    color: #f8f8f2 !important;
+}
+
+.pagination .page-link {
+    background-color: #44475a !important;
+    border-color: rgba(255,255,255,0.1) !important;
+    color: #bd93f9 !important;
+}
+
+.pagination .page-link:hover {
+    background-color: rgba(255,255,255,0.05) !important;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #bd93f9 !important;
+    border-color: #bd93f9 !important;
+    color: #282a36 !important;
+}

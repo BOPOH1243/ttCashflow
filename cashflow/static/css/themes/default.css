@@ -1,0 +1,19 @@
+/* Bootstrap по умолчанию, оставляем пустым или с минимальными кастомами */
+body {
+    background-color: #f8f9fa;
+    color: #212529;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.card {
+    background-color: #fff;
+    border-color: #dee2e6;
+}
+
+.navbar {
+    background-color: #212529 !important;
+}
+
+.table {
+    color: #212529;
+}
