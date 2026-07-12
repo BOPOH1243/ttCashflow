@@ -1,0 +1,25 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="card">
+    <div class="card-header bg-danger text-white">
+        <h3>Удаление записи</h3>
+    </div>
+    <div class="card-body">
+        <p>Вы действительно хотите удалить запись:</p>
+        <ul>
+            <li><strong>Дата:</strong> {{ transaction.date|date:"d.m.Y" }}</li>
+            <li><strong>Статус:</strong> {{ transaction.status }}</li>
+            <li><strong>Тип:</strong> {{ transaction.type }}</li>
+            <li><strong>Категория:</strong> {{ transaction.category }}</li>
+            <li><strong>Подкатегория:</strong> {{ transaction.subcategory }}</li>
+            <li><strong>Сумма:</strong> {{ transaction.amount }} ₽</li>
+            <li><strong>Комментарий:</strong> {{ transaction.comment|default:"—" }}</li>
+        </ul>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Удалить</button>
+            <a href="{% url 'core:transaction_list' %}" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

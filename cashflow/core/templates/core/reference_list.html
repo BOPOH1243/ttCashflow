@@ -1,0 +1,68 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h1>Справочники</h1>
+
+<!-- Статусы -->
+<div class="card mb-3">
+    <div class="card-header">Статусы <a href="{% url 'core:status_create' %}" class="btn btn-sm btn-primary float-end">Добавить</a></div>
+    <ul class="list-group list-group-flush">
+        {% for s in statuses %}
+        <li class="list-group-item d-flex justify-content-between">
+            {{ s.name }}
+            <span>
+                <a href="{% url 'core:status_update' s.pk %}" class="btn btn-sm btn-warning">Изм.</a>
+                <a href="{% url 'core:status_delete' s.pk %}" class="btn btn-sm btn-danger">Уд.</a>
+            </span>
+        </li>
+        {% empty %}<li class="list-group-item">Нет статусов</li>{% endfor %}
+    </ul>
+</div>
+
+<!-- Типы (аналогично) -->
+<div class="card mb-3">
+    <div class="card-header">Типы <a href="{% url 'core:type_create' %}" class="btn btn-sm btn-primary float-end">Добавить</a></div>
+    <ul class="list-group list-group-flush">
+        {% for t in types %}
+        <li class="list-group-item d-flex justify-content-between">
+            {{ t.name }}
+            <span>
+                <a href="{% url 'core:type_update' t.pk %}" class="btn btn-sm btn-warning">Изм.</a>
+                <a href="{% url 'core:type_delete' t.pk %}" class="btn btn-sm btn-danger">Уд.</a>
+            </span>
+        </li>
+        {% empty %}<li class="list-group-item">Нет типов</li>{% endfor %}
+    </ul>
+</div>
+
+<!-- Категории -->
+<div class="card mb-3">
+    <div class="card-header">Категории <a href="{% url 'core:category_create' %}" class="btn btn-sm btn-primary float-end">Добавить</a></div>
+    <ul class="list-group list-group-flush">
+        {% for c in categories %}
+        <li class="list-group-item d-flex justify-content-between">
+            {{ c.name }} ({{ c.type.name }})
+            <span>
+                <a href="{% url 'core:category_update' c.pk %}" class="btn btn-sm btn-warning">Изм.</a>
+                <a href="{% url 'core:category_delete' c.pk %}" class="btn btn-sm btn-danger">Уд.</a>
+            </span>
+        </li>
+        {% empty %}<li class="list-group-item">Нет категорий</li>{% endfor %}
+    </ul>
+</div>
+
+<!-- Подкатегории -->
+<div class="card mb-3">
+    <div class="card-header">Подкатегории <a href="{% url 'core:subcategory_create' %}" class="btn btn-sm btn-primary float-end">Добавить</a></div>
+    <ul class="list-group list-group-flush">
+        {% for s in subcategories %}
+        <li class="list-group-item d-flex justify-content-between">
+            {{ s.name }} ({{ s.category.name }})
+            <span>
+                <a href="{% url 'core:subcategory_update' s.pk %}" class="btn btn-sm btn-warning">Изм.</a>
+                <a href="{% url 'core:subcategory_delete' s.pk %}" class="btn btn-sm btn-danger">Уд.</a>
+            </span>
+        </li>
+        {% empty %}<li class="list-group-item">Нет подкатегорий</li>{% endfor %}
+    </ul>
+</div>
+{% endblock %}

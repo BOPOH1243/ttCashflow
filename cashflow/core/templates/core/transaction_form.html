@@ -1,0 +1,86 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>{{ title }}</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            {{ form.date.label_tag }} {{ form.date }}
+        </div>
+        <div class="col-md-6 mb-3">
+            {{ form.status.label_tag }} {{ form.status }}
+        </div>
+        <div class="col-md-6 mb-3">
+            {{ form.type.label_tag }} {{ form.type }}
+        </div>
+        <div class="col-md-6 mb-3">
+            {{ form.category.label_tag }} {{ form.category }}
+        </div>
+        <div class="col-md-6 mb-3">
+            {{ form.subcategory.label_tag }} {{ form.subcategory }}
+        </div>
+        <div class="col-md-6 mb-3">
+            {{ form.amount.label_tag }} {{ form.amount }}
+        </div>
+        <div class="col-12 mb-3">
+            {{ form.comment.label_tag }} {{ form.comment }}
+        </div>
+    </div>
+    <button type="submit" class="btn btn-success">Сохранить</button>
+    <a href="{% url 'core:transaction_list' %}" class="btn btn-secondary">Отмена</a>
+</form>
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const typeSelect = document.getElementById('id_type');
+    const categorySelect = document.getElementById('id_category');
+    const subcategorySelect = document.getElementById('id_subcategory');
+
+    // Загрузка категорий по типу
+    function loadCategories() {
+        const typeId = typeSelect.value;
+        if (!typeId) {
+            categorySelect.innerHTML = '<option value="">---------</option>';
+            subcategorySelect.innerHTML = '<option value="">---------</option>';
+            return;
+        }
+        fetch(`/api/categories/?type=${typeId}`)
+            .then(response => response.json())
+            .then(data => {
+                categorySelect.innerHTML = '<option value="">---------</option>';
+                data.forEach(cat => {
+                    categorySelect.innerHTML += `<option value="${cat.id}">${cat.name}</option>`;
+                });
+                // После загрузки категорий загружаем подкатегории, если есть выбранная категория
+                loadSubcategories();
+            });
+    }
+
+    function loadSubcategories() {
+        const categoryId = categorySelect.value;
+        if (!categoryId) {
+            subcategorySelect.innerHTML = '<option value="">---------</option>';
+            return;
+        }
+        fetch(`/api/subcategories/?category=${categoryId}`)
+            .then(response => response.json())
+            .then(data => {
+                subcategorySelect.innerHTML = '<option value="">---------</option>';
+                data.forEach(sub => {
+                    subcategorySelect.innerHTML += `<option value="${sub.id}">${sub.name}</option>`;
+                });
+            });
+    }
+
+    typeSelect.addEventListener('change', loadCategories);
+    categorySelect.addEventListener('change', loadSubcategories);
+
+    // Инициализация (если есть выбранные значения)
+    if (typeSelect.value) loadCategories();
+    if (categorySelect.value) loadSubcategories();
+});
+</script>
+{% endblock %}
+{% endblock %} 
